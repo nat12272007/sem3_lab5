@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(EarthDefence LANGUAGES CXX)
+add_executable(earth_defence main.cpp)
+set_target_properties(earth_defence PROPERTIES
+    CXX_STANDARD 17 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+if(MSVC)
+    target_compile_options(earth_defence PRIVATE /W4 /EHsc /utf-8)
+else()
+    target_compile_options(earth_defence PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+enable_testing()
+add_test(NAME mechanics COMMAND earth_defence --test)

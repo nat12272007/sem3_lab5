@@ -1,0 +1,44 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", dpi=210, nodesep=0.22, ranksep=0.38, splines=polyline, pad=0.12];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#222222", penwidth=1.1];
+  Game [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E7E7E7"><B>Game</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">- objects: list&lt;Entities*&gt;<BR ALIGN="LEFT"/>- player: Player*<BR ALIGN="LEFT"/>- lives, score, tick, initialAliens: int<BR ALIGN="LEFT"/>- gameOn, paused, won, quit: bool<BR ALIGN="LEFT"/></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ Game(alienCount: int)<BR ALIGN="LEFT"/>+ ~Game()<BR ALIGN="LEFT"/>+ run(): void<BR ALIGN="LEFT"/>- input(), draw(), update(): void<BR ALIGN="LEFT"/>- apply(command: Command): void<BR ALIGN="LEFT"/>- collisions(), cleanup(): void<BR ALIGN="LEFT"/>- damage(enemy: Entities*): void<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Terminal [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E7E7E7"><B>Terminal</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ Terminal()<BR ALIGN="LEFT"/>+ ~Terminal()<BR ALIGN="LEFT"/><U>+ home(): void</U><BR ALIGN="LEFT"/><U>+ readCommand(): Command</U><BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Entities [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E7E7E7"><I><B>Entities</B></I><BR/><FONT POINT-SIZE="10">{abstract}</FONT></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT"># x, y, dx, dy, speed: int<BR ALIGN="LEFT"/># symbol: char<BR ALIGN="LEFT"/># kind: Kind<BR ALIGN="LEFT"/># oldX, oldY: int<BR ALIGN="LEFT"/># alive: bool<BR ALIGN="LEFT"/></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ virtual ~Entities()<BR ALIGN="LEFT"/><I>+ update(): void = 0</I><BR ALIGN="LEFT"/>+ getX(), getY(): int<BR ALIGN="LEFT"/>+ getSymbol(): char<BR ALIGN="LEFT"/>+ getKind(): Kind<BR ALIGN="LEFT"/>+ isAlive(): bool<BR ALIGN="LEFT"/>+ destroy(), remember(): void<BR ALIGN="LEFT"/>+ touches(other: const Entities&amp;): bool<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Player [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E7E7E7"><B>Player</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ Player()<BR ALIGN="LEFT"/>+ setDirection(int): void<BR ALIGN="LEFT"/>+ update(): void<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Alien [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E7E7E7"><B>Alien</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ Alien(x, y: int)<BR ALIGN="LEFT"/>+ update(): void<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  Bullet [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E7E7E7"><B>Bullet</B></TD></TR>
+      <HR/><TR><TD ALIGN="LEFT">+ Bullet(x, y: int,<BR ALIGN="LEFT"/>  fromPlayer: bool)<BR ALIGN="LEFT"/>+ update(): void<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>];
+  {rank=same; Game; Terminal;}
+  {rank=same; Player; Alien; Bullet;}
+  Game -> Terminal [style=dashed, arrowhead=open, label="uses"];
+  Game -> Entities [dir=both, arrowtail=diamond, arrowhead=none, labeldistance=1.1, labelangle=65, taillabel="1", headlabel="1..*"];
+  Entities -> Player [dir=back, arrowtail=empty];
+  Entities -> Alien [dir=back, arrowtail=empty];
+  Entities -> Bullet [dir=back, arrowtail=empty];
+}
